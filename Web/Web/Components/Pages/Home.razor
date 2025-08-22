@@ -1,0 +1,35 @@
+﻿@page "/"
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<PageTitle>Home</PageTitle>
+
+<div id="vedio-player">
+    <img src="@_url" />
+</div>
+
+@code {
+    private string _url = string.Empty;
+    private string _txt = string.Empty;
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+       var dispatcher =  Dispatcher.CreateDefault();
+
+        if (firstRender)
+        {
+            RTSPFrameCapture.ShowImage = async (bytes) =>
+            {
+                _url = await JS.InvokeAsync<string>("createObjectURL", bytes);
+
+                await InvokeAsync(StateHasChanged);
+            };
+            string userName = "aitest";
+            string password = "wg123456";
+            await Task.Run(() =>
+            {
+                RTSPFrameCapture.Pull($"rtsp://{userName}:{password}@10.21.138.82/media/video1");
+                Console.WriteLine("yyyy");
+            });
+        }
+    }
+}

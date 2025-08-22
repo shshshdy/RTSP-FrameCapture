@@ -1,0 +1,10 @@
+.DS_Store
+.env
+**/bin
+**/obj
+**/.vs
+**/.idea
+**/PublishProfiles
+*.user
+**/publish
+**/output
